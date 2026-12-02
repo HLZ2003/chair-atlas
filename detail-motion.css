@@ -1,0 +1,45 @@
+.inspection-art .inspection-last-image {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 1;
+  width: 100%;
+  pointer-events: none;
+}
+.inspection-art .inspect-caption,
+.inspection-art .mini-locator {
+  z-index: 4;
+  pointer-events: none;
+}
+.inspection-finder {
+  --ink: #f8d49f;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: min(52%, 330px);
+  height: min(67%, 235px);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) left top / 22px 2px,
+    linear-gradient(var(--ink), var(--ink)) left top / 2px 22px,
+    linear-gradient(var(--ink), var(--ink)) right top / 22px 2px,
+    linear-gradient(var(--ink), var(--ink)) right top / 2px 22px,
+    linear-gradient(var(--ink), var(--ink)) left bottom / 22px 2px,
+    linear-gradient(var(--ink), var(--ink)) left bottom / 2px 22px,
+    linear-gradient(var(--ink), var(--ink)) right bottom / 22px 2px,
+    linear-gradient(var(--ink), var(--ink)) right bottom / 2px 22px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 2px #352a1f);
+}
+.inspection .readout {
+  position: relative;
+}
+.inspection-caliper {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 5px;
+  border: solid #9a5e31;
+  border-width: 0 1px 1px;
+  pointer-events: none;
+}

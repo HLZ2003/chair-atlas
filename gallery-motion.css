@@ -1,0 +1,104 @@
+.gallery-stage .stage-object {
+  isolation: isolate;
+}
+.gallery-stage .stage-copy,
+.gallery-stage .optics {
+  position: relative;
+  z-index: 2;
+}
+.stage-object .object-wrap {
+  z-index: 1;
+}
+.chair-exit-frame,
+.chair-focus-frame,
+.chair-rail-cursor {
+  position: absolute;
+  pointer-events: none;
+}
+.chair-exit-frame {
+  z-index: 0;
+  max-width: none;
+  object-fit: fill;
+  transform-origin: 50% 88%;
+  filter: drop-shadow(6px 12px 7px #12130f80);
+}
+.chair-focus-frame {
+  z-index: 2;
+  width: var(--focus-width, 36%);
+  height: var(--focus-height, 19%);
+  margin: 0;
+  translate: -50% -50%;
+  background:
+    linear-gradient(#ffe1b7 0 0) left top,
+    linear-gradient(#ffe1b7 0 0) right top,
+    linear-gradient(#ffe1b7 0 0) left bottom,
+    linear-gradient(#ffe1b7 0 0) right bottom,
+    linear-gradient(#ffe1b7 0 0) left top,
+    linear-gradient(#ffe1b7 0 0) right top,
+    linear-gradient(#ffe1b7 0 0) left bottom,
+    linear-gradient(#ffe1b7 0 0) right bottom;
+  background-size: 11px 1.5px,11px 1.5px,11px 1.5px,11px 1.5px,1.5px 11px,1.5px 11px,1.5px 11px,1.5px 11px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 2px #332a20);
+}
+.exhibit-rail {
+  position: relative;
+}
+.chair-rail-cursor {
+  z-index: 3;
+  bottom: -1px;
+  height: 3px;
+  background: #edba89;
+}
+.exhibit-rail:has(.chair-rail-cursor) button[aria-pressed='true']:after {
+  opacity: 0;
+}
+.gallery-stage .locator {
+  transition: none;
+}
+.gallery {
+  position: relative;
+}
+.gallery-tour {
+  position: absolute;
+  top: 12px;
+  right: max(calc((100vw - 1500px) / 2), 4vw);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 5px 12px;
+  color: #f5ddbf;
+  background: #222521ed;
+  border: 1px solid #96816a;
+  border-radius: 20px;
+  font-size: .8rem;
+}
+.gallery-tour i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(14% 0,100% 50%,14% 100%);
+}
+.gallery-tour[aria-pressed='true'] {
+  color: #251f1a;
+  background: #e6bd90;
+}
+.gallery-tour[aria-pressed='true'] i {
+  clip-path: polygon(0 0,36% 0,36% 100%,64% 100%,64% 0,100% 0,100% 100%,0 100%);
+}
+.gallery-tour:focus-visible {
+  outline: 2px solid #f9ddb9;
+  outline-offset: 3px;
+}
+@media (max-width:740px) {
+  .gallery-tour {
+    right: 15px;
+    top: 8px;
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: .74rem;
+  }
+}
