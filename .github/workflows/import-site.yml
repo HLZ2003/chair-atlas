@@ -1,0 +1,27 @@
+name: Publish verified Chair Atlas files
+on:
+  push:
+    branches: [main]
+    paths: [chair-03.part]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify and publish the approved file tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/chair-atlas.zip"
+          cat chair-01.part chair-02.part chair-03.part > "$archive"
+          echo "951c08353c14000a5e2cb54258e38e1273a460e97dbdd519c32eda4f7684d325  $archive" | sha256sum --check --status
+          git rm -- chair-01.part chair-02.part chair-03.part .github/workflows/import-site.yml
+          unzip -q "$archive" -d .
+          git add --all
+          test "$(git write-tree)" = f14ded034fe3d9ff05c19617f5fafc817d41cfb5
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish Chair Atlas with 116 chair profiles and the fitting guide'
+          git push origin HEAD:main
