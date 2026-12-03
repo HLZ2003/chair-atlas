@@ -571,3 +571,15 @@
   height: 210px;
   object-fit: contain;
 }
+
+@media screen {
+  .atlas-card:nth-child(n + 9) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 355px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .atlas-card:nth-child(n + 9) {
+    contain-intrinsic-block-size: auto 278px;
+  }
+}
